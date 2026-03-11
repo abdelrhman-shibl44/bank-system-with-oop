@@ -1,6 +1,7 @@
 #include "./include/models/clsBankClient.h"
 #include "inputValidate/clsInputValidate.h"
 #include <iomanip>
+#include "./include/ui/clsMainScreen.h"
 
 
 enum enInput {FirstName = 1, LastName, Email, Phone, PinCode, AccountBalance, All, Exist};
@@ -148,14 +149,6 @@ void ShowClientsList(){
     }
 
 int main(){
-    // clsBankClient client1 = clsBankClient::Find("a140");
-    // clsBankClient client1 = clsBankClient::Find("a140", "1234");
-    // client1.print();
-    // clsBankClient::isClientExist("a140") ? cout << "yes" : cout << "no";
-    // UpdateClient();
-    // AddNewClient();
-    // DeleteClient();
-    // ShowClientsList();
-    ShowTotalBalances();
+        clsMainScreen::ShowMenuScreen();
     return 0;
 }
