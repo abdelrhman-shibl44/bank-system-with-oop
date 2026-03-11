@@ -1,5 +1,6 @@
 #include "./include/models/clsBankClient.h"
 #include "inputValidate/clsInputValidate.h"
+#include <iomanip>
 
 
 enum enInput {FirstName = 1, LastName, Email, Phone, PinCode, AccountBalance, All, Exist};
@@ -91,7 +92,52 @@ void AddNewClient(){
     }else{
         cout << "\nFaild to update file \n";
     }
+}
 
+void DeleteClient(){
+    string accountNumber =  clsInputValidate::readString("\nEnter a an Account Number to delete? ");
+    while(!clsBankClient::isClientExist(accountNumber)){
+        cout << "Client Already deleted or Not Exist Please Enter Another one: \n";
+        accountNumber =  clsInputValidate::readString("Please Enter a New Account number? ");
+    }
+    clsBankClient client = clsBankClient::Find(accountNumber);
+    if(client.Delete(accountNumber)){
+        cout << "Client Deleted Successfully :) ";
+    }else{
+        cout << "Faild to delete client ): ";
+    }
+}
+
+void printClientData(clsBankClient client){
+    cout << "| " << left << setw(20) <<  client.getAccountNumber();
+    cout << "| " << left << setw(12) <<  client.getFirstName();
+    cout << "| " << left << setw(15) <<  client.getPhone();
+    cout << "| " << left << setw(25) <<  client.getEmail();
+    cout << "| " << left << setw(10) <<  client.getPinCode();
+    cout << "| " << left << setw(15) <<  client.getAccountBalance() << endl;   
+}
+
+void ShowClientsList(){
+    vector<clsBankClient> vClients =  clsBankClient::GetClientsList();
+    cout << "\n\t\t\t\t Clients List(" << vClients.size() << ") Client (s)\n\n";
+        cout << "| " << left << setw(20) << "Account Number";
+        cout << "| " << left << setw(12) << "Client Name";
+        cout << "| " << left << setw(15) << "Phone";
+        cout << "| " << left << setw(25) << "Email";
+        cout << "| " << left << setw(10) << "PinCode";
+        cout << "| " << left << setw(15) << "Balance";
+        cout << "\n--------------------------------------------------------------------------------------------------\n";
+        if(vClients.size() == 0){
+            cout << "\n\t\t\t\tNo clients data in the list\n";
+            cout << "\n--------------------------------------------------------------------------------------------------\n";
+            return;
+        }
+        
+        for(clsBankClient &client: vClients){
+            printClientData(client);
+            cout << endl;
+        }
+        cout << "\n--------------------------------------------------------------------------------------------------\n";
 }
 
 int main(){
@@ -99,7 +145,9 @@ int main(){
     // clsBankClient client1 = clsBankClient::Find("a140", "1234");
     // client1.print();
     // clsBankClient::isClientExist("a140") ? cout << "yes" : cout << "no";
-    UpdateClient();
+    // UpdateClient();
     // AddNewClient();
+    DeleteClient();
+    ShowClientsList();
     return 0;
 }
