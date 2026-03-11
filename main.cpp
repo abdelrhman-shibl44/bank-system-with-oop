@@ -138,7 +138,14 @@ void ShowClientsList(){
             cout << endl;
         }
         cout << "\n--------------------------------------------------------------------------------------------------\n";
-}
+    }
+    
+    void ShowTotalBalances(){
+        ShowClientsList();
+        double Balances = clsBankClient::GetTotalBalance();
+        cout << clsUtil::Tabs(4) << " total Balances is " << Balances << "\n";
+        Balances > 0 && cout << clsUtil::Tabs(5) << "(" << clsUtil::convertNumToText(Balances) << ")" << endl;
+    }
 
 int main(){
     // clsBankClient client1 = clsBankClient::Find("a140");
@@ -147,7 +154,8 @@ int main(){
     // clsBankClient::isClientExist("a140") ? cout << "yes" : cout << "no";
     // UpdateClient();
     // AddNewClient();
-    DeleteClient();
-    ShowClientsList();
+    // DeleteClient();
+    // ShowClientsList();
+    ShowTotalBalances();
     return 0;
 }

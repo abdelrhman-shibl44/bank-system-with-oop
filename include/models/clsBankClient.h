@@ -176,6 +176,16 @@ class clsBankClient: public clsPerson {
             return  _LoadClientsFromFile();
         }
 
+        static double GetTotalBalance(){
+            vector<clsBankClient> vClients = _LoadClientsFromFile();
+            double totalBalance = 0;
+
+            for(clsBankClient &client: vClients){
+                totalBalance += client._accountBalance;
+            }
+            
+            return totalBalance;
+        }
 
         enum enSaveResult {svFaild, svSucceeded};
         enSaveResult Save(){
