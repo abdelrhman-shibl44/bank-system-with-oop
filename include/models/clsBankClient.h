@@ -9,11 +9,12 @@ using namespace std;
 
 class clsBankClient: public clsPerson {
     private:
-        enum enMode {EmptyMode = 0, UpdateMode, ADDMode};
+        enum enMode {EmptyMode = 0, UpdateMode, ADDMode, DeleteMode};
         enMode _mode;
         string _pinCode;
         string _accountNumber;
         double _accountBalance = 0;
+        bool markForDeletion = false;
 
         static clsBankClient _convertLineToRecord(string line){
             vector<string> client = clsString::split(line, "#//#");
@@ -75,8 +76,11 @@ class clsBankClient: public clsPerson {
             file.open("Clients.txt", ios::out);
             if(file.is_open()){
                 for(clsBankClient &client: vClients){
-                    string line = _convertRecordToLine(client);
-                    file << line << endl;
+                    if(!client.markForDeletion){
+                        string line = _convertRecordToLine(client);
+                        file << line << endl;
+                        file.close();
+                    }
                 }
                 file.close();
             }
@@ -154,6 +158,24 @@ class clsBankClient: public clsPerson {
             clsBankClient client = clsBankClient::Find(AccountNumber);
             return client.isEmptyMode() ? false : true;
         }
+
+        bool Delete(string accountNumber){
+            vector<clsBankClient> vClients =  _LoadClientsFromFile();
+            for(clsBankClient &client :vClients){
+                if(client._accountNumber == getAccountNumber()){
+                    client.markForDeletion = true;
+                    break;
+                }
+            }
+            _SaveDataToFile(vClients);
+            *this = _getEmptyClientObj();
+            return true;
+        }
+
+        static vector<clsBankClient> GetClientsList(){
+            return  _LoadClientsFromFile();
+        }
+
 
         enum enSaveResult {svFaild, svSucceeded};
         enSaveResult Save(){
