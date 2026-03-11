@@ -79,7 +79,6 @@ class clsBankClient: public clsPerson {
                     if(!client.markForDeletion){
                         string line = _convertRecordToLine(client);
                         file << line << endl;
-                        file.close();
                     }
                 }
                 file.close();
@@ -131,19 +130,6 @@ class clsBankClient: public clsPerson {
         }
         double getAccountBalance(){
             return _accountBalance;
-        }
-
-        void print(){
-            cout << "\nClient Card:";
-            cout << "\nFirstName    : " << getFirstName();
-            cout << "\nLastName     : " << getLastName();
-            cout << "\nFullName     : " << getFullName();
-            cout << "\nEmail        : " << getEmail();
-            cout << "\nPhone        : " << getPhone();
-            cout << "\nAccount Number : " << getAccountNumber();
-            cout << "\nPassword     : " << getPinCode();
-            cout << "\nBalance      : " << getAccountBalance();
-            cout <<"\n___________________________________________\n";
         }
 
         static clsBankClient Find(string AccountNumber){

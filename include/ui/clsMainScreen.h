@@ -4,6 +4,12 @@ using namespace std;
 #include "utilities/clsUtil.h"
 #include "inputValidate/clsInputValidate.h"
 #include "./clsScreen.h"
+#include "./screens/clsClientsListScreen.h"
+#include "./screens/clsAddClientScreen.h"
+#include "./screens/clsUpdateClientScreen.h"
+#include "./screens/clsDeleteClientScreen.h"
+#include "./screens/clsFindClientScreen.h"
+#include "./screens/clsTotalBalanceScreen.h"
 class clsMainScreen : protected clsScreen {
     enum enOptions {SHOW = 1, ADD, DELETE, UPDATE, FIND, TRANSACTIONS, MANAGE_USERS, EXIST};
     static void _BackToMenu(){
@@ -11,31 +17,38 @@ class clsMainScreen : protected clsScreen {
         system("pause>0");
         clsMainScreen::ShowMenuScreen();
     }
+
     static void ShowClientsListScreen(){
-        cout << "will implement client list \n";
+        clsClientsListScreen::ShowClientsList();
     }
     static void _AddNewClientScreen(){
-        cout << "will implement add new client \n";
+        clsAddClientScreen::AddNewClient();
     }
     static void _FindClientScreen(){
-        cout << "will implement find client \n";
+        clsFindClientScreen::FindClient();
     }
-
+    
     static void _DeleteClientScreen(){
-        cout << "will implement delete client \n";
+        clsDeleteClientScreen::DeleteClient();
     }
     static void _UpdateClientScreen(){
-        cout << "will implement update client \n";
+        clsUpdateClientScreen::UpdateClient();
     }
     static void _ShowTransactionScreen(){
+        system("cls");
         cout << "will implement transations \n";
+        _BackToMenu();
     }
-
+    
     static void _ShowManageUsersMenu(){
+        system("cls");
         cout << "will implement User manage menu \n";
+        _BackToMenu();
     }
     static void _ShowLoginScreen(){
+        system("cls");
         cout << "will implement Login Screen \n";
+        _BackToMenu();
     }
 
     static short _chooseFromMenu(short number){
@@ -75,8 +88,6 @@ class clsMainScreen : protected clsScreen {
                 break;
             }
         }
-
-        
         
         public:
         static void ShowMenuScreen(){
