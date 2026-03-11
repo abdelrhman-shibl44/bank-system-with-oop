@@ -9,7 +9,7 @@ using namespace std;
 
 class clsBankClient: public clsPerson {
     private:
-        enum enMode {EmptyMode = 0, UpdateMode = 1};
+        enum enMode {EmptyMode = 0, UpdateMode, ADDMode};
         enMode _mode;
         string _pinCode;
         string _accountNumber;
@@ -17,7 +17,7 @@ class clsBankClient: public clsPerson {
 
         static clsBankClient _convertLineToRecord(string line){
             vector<string> client = clsString::split(line, "#//#");
-            return clsBankClient(enMode::UpdateMode,client[0], client[1], client[2], client[3], client[4], client[5], client[6]);
+            return clsBankClient(enMode::UpdateMode,client[0], client[1], client[2], client[3], client[4], client[5], stod(client[6]));
         }  
         
         static string _convertRecordToLine(clsBankClient clientData, string delim = "#//#"){
@@ -32,7 +32,7 @@ class clsBankClient: public clsPerson {
             );
         }
         static clsBankClient _getEmptyClientObj(){
-            return clsBankClient(enMode::EmptyMode, "", "", "", "", "", "", "");
+            return clsBankClient(enMode::EmptyMode, "", "", "", "", "", "", 0);
         }
 
         static clsBankClient _findClient(string AccountNumber, string PinCode, bool WithPinCode){
@@ -76,7 +76,7 @@ class clsBankClient: public clsPerson {
             if(file.is_open()){
                 for(clsBankClient &client: vClients){
                     string line = _convertRecordToLine(client);
-                    file << line;
+                    file << line << endl;
                 }
                 file.close();
             }
@@ -94,13 +94,19 @@ class clsBankClient: public clsPerson {
             _SaveDataToFile(vClients);
         }
 
+        void _Add(){
+            vector<clsBankClient> vClients =  _LoadClientsFromFile();
+            vClients.push_back(*this);
+            _SaveDataToFile(vClients);
+        }
+
     public:
-        clsBankClient( enMode mode, string firstname, string lastname, string email, string phone, string accountNumber, string pinCode, string accountBalance) 
+        clsBankClient( enMode mode, string firstname, string lastname, string email, string phone, string accountNumber, string pinCode, double accountBalance) 
         :clsPerson(firstname, lastname, email, phone){
             this->_mode = mode;
             this->_pinCode = pinCode;
             this->_accountNumber = accountNumber;
-            this->_accountBalance = stod(accountBalance);
+            this->_accountBalance = accountBalance;
         }
 
         bool isEmptyMode(){
@@ -133,6 +139,7 @@ class clsBankClient: public clsPerson {
             cout << "\nAccount Number : " << getAccountNumber();
             cout << "\nPassword     : " << getPinCode();
             cout << "\nBalance      : " << getAccountBalance();
+            cout <<"\n___________________________________________\n";
         }
 
         static clsBankClient Find(string AccountNumber){
@@ -156,10 +163,18 @@ class clsBankClient: public clsPerson {
             case enMode::UpdateMode:
                 _Update();
                 return enSaveResult::svSucceeded;
+            case enMode::ADDMode:
+                _Add();
+                _mode = enMode::UpdateMode;
+                return enSaveResult::svSucceeded;
             default:
                 return enSaveResult::svFaild;
                 break;
             }
 
+        }
+
+        static clsBankClient _getAddClientObj(string accountNumber){
+            return clsBankClient(enMode::ADDMode,"","","","",accountNumber,"",0);
         }
 };
