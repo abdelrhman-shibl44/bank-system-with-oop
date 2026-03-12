@@ -39,6 +39,11 @@ class clsUser : public clsPerson{
         return _getEmptyUserObj();
     }
 
+    string _convertLogRecordToLine(string delim = "#//#"){
+        return clsDate::GetSystemDateTimeString() + " " +  this->_userName 
+        + delim + this->_password +  delim + to_string(this->_permissions);
+    }
+
     public:
         enum enUserPermissions {
         ALL_P = -1, P_LIST_CLIENTS = 1, P_ADD_CLIENTS = 2, P_DELETE_CLIENTS = 4,
@@ -184,10 +189,19 @@ class clsUser : public clsPerson{
                 break;
             }
         }
+        void _RegisterLoginLog(){
+                fstream file;
+                file.open("registerLoginLog.txt", ios::out | ios::app);
+                if(file.is_open()){
+                        string line = _convertLogRecordToLine();
+                        file << line << endl;
+                    file.close();
+                }
+            }
 
-        static bool isUserExist(string username){
-            clsUser user =  Find(username);
-            return !user.isEmptyMode();
+            static bool isUserExist(string username){
+                clsUser user =  Find(username);
+                return !user.isEmptyMode();
         }
 
         static clsUser _getAddUserObj(string username){
