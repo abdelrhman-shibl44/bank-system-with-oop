@@ -132,6 +132,20 @@ class clsUser : public clsPerson{
             _SaveDataToFile(vClients);
         }
 
+        bool Delete(string username){
+            vector<clsUser> vClients =  _LoadUsersFromFile();
+            for(clsUser &client :vClients){
+                if(client._userName == getUserName()){
+                    client.markForDeletion = true;
+                    break;
+                }
+            }
+            
+            _SaveDataToFile(vClients);
+            *this = _getEmptyUserObj();
+            return true;
+        }
+
         static clsUser Find(string UserName){
             return _findUser(UserName, "", false);
         }

@@ -7,9 +7,9 @@ using namespace std;
 #include "./clsTransactionsScreen.h"
 #include "./users/clsShowUsersListScreen.h"
 #include "./users/clsAddUserScreen.h"
-#include "./users/clsFindUserScreen.h"
 #include "./users/clsUpdateUserScreen.h"
 #include "./users/clsDeleteUserScreen.h"
+#include "./users/clsFindUserScreen.h"
 
 class clsUsersScreen : protected clsScreen {
     enum enTransactions {DEPOSIT = 1, WITHDRAW, TOTALBALANCE, MAINMENU};
@@ -22,10 +22,10 @@ class clsUsersScreen : protected clsScreen {
         clsAddUserScreen::AddNewUser();
     }
     static void _FindUserScreen(){
-        cout << "find user screen" << endl;
+        clsFindUserScreen::FindUser();
     }
     static void _DeleteUserScreen(){
-        cout << "delete user screen" << endl;
+        clsDeleteUserScreen::DeleteUser();
     }
     static void _UpdateUserScreen(){
         clsUpdateUserScreen::UpdateUser();
