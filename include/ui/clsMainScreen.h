@@ -9,7 +9,11 @@ using namespace std;
 #include "./screens/clsUpdateClientScreen.h"
 #include "./screens/clsDeleteClientScreen.h"
 #include "./screens/clsFindClientScreen.h"
-#include "./screens/clsTotalBalanceScreen.h"
+#include "./screens/clsTransactionsScreen.h"
+#include "./screens/transactions/clsDepositScreen.h"
+#include "./screens/transactions/clsWithdrawScreen.h"
+#include "./screens/transactions/clsTotalBalanceScreen.h"
+
 class clsMainScreen : protected clsScreen {
     enum enOptions {SHOW = 1, ADD, DELETE, UPDATE, FIND, TRANSACTIONS, MANAGE_USERS, EXIST};
     static void _BackToMenu(){
@@ -35,9 +39,7 @@ class clsMainScreen : protected clsScreen {
         clsUpdateClientScreen::UpdateClient();
     }
     static void _ShowTransactionScreen(){
-        system("cls");
-        cout << "will implement transations \n";
-        _BackToMenu();
+        clsTransactionsScreen::showTransactionMenu();
     }
     
     static void _ShowManageUsersMenu(){
