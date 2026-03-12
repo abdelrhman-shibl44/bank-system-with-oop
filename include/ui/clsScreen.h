@@ -4,6 +4,7 @@ using namespace std;
 #include "utilities/clsUtil.h"
 #include "../../include/models/clsUser.h"
 #include "./global.h"
+#include "datelib/clsDate.h"
 class clsScreen{
     protected:
         static void _DrawScreenHeader(string title, string subTitle = ""){
@@ -11,6 +12,8 @@ class clsScreen{
             cout << clsUtil::Tabs(7) << title << endl;
             subTitle.length() > 0 && cout << clsUtil::Tabs(7) << subTitle << endl;
             cout << clsUtil::Tabs(5) << "__________________________________________________\n\n";
+            cout << clsUtil::Tabs(5) << "User: " << currUser.getUserName() << endl;
+            cout << clsUtil::Tabs(5) << "Date: " << clsDate::getCurrDate().dateToString() << "\n\n";
         }
         static bool checkAccessRights(clsUser::enUserPermissions permissions){
             if(!currUser.checkAccessRights(permissions)){
