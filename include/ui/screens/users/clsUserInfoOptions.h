@@ -25,7 +25,7 @@ class clsUserInfoOptions : protected clsScreen {
             User.setPassword(clsInputValidate::readString("Enter Password: "));
             break;
         case enInput::Permissions :
-            User.setPermissions(clsInputValidate::readIntNumber("Enter Permissions: "));
+            User.setPermissions(_setUserPermissions());
             break;
         case enInput::All :
                 _readUserInfo(enInput::FirstName, User, remainingFields - 1);
@@ -43,6 +43,41 @@ class clsUserInfoOptions : protected clsScreen {
             break;
         }
     }
+
+    static int _addNewPermission(char answer,int &permissions, int perm){
+            if(tolower(answer) == 'y'){
+                permissions += perm;
+            }
+            return permissions;
+        }
+        
+    static int _setUserPermissions(){
+            char answer = 'y';
+            int permissions = 0;
+
+            answer = clsInputValidate::readChar("Do you want to give this User all permissions Y/N? ");
+            if(tolower(answer) == 'y'){
+                permissions = -1;
+                return permissions;
+            }
+
+            cout << "\nDo you want to give access to: \n ";
+            answer = clsInputValidate::readChar("\n Show Client List y/n? ");
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_LIST_USERS);
+            answer = clsInputValidate::readChar("\n Add new Client y/n? ");
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_ADD_USERS);
+            answer = clsInputValidate::readChar("\n Delete Client y/n? ");
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_DELETE_USERS);
+            answer = clsInputValidate::readChar("\n Update Client y/n? ");
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_UPDATE_USERS);
+            answer = clsInputValidate::readChar("\n Find Client y/n? ");
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_FIND_USERS);
+            answer = clsInputValidate::readChar("\n Transactions y/n? ");
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_TRANSACTIONS);
+            answer = clsInputValidate::readChar("\n Manage Users y/n? ");
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_MANAGE_USERS);
+            return permissions;
+        }
     public:
         static void chooseWhatToUpdate(clsUser& user, bool add){
             int number;
