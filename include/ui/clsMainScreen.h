@@ -15,6 +15,8 @@ using namespace std;
 #include "./screens/transactions/clsTotalBalanceScreen.h"
 #include "./screens/users/clsUpdateUserScreen.h"
 #include "./screens/clsUsersScreen.h"
+#include "./screens/login/clsLoginScreen.h"
+#include "./global.h"
 
 
 class clsMainScreen : protected clsScreen {
@@ -48,10 +50,9 @@ class clsMainScreen : protected clsScreen {
     static void _ShowManageUsersMenu(){
         clsUsersScreen::showManageUsersMenu();
     }
-    static void _ShowLoginScreen(){
-        system("cls");
-        cout << "will implement Login Screen \n";
-        _BackToMenu();
+    static void _Logout(){
+        currUser = clsUser::Find("", "");
+        //it will go to main screen again;
     }
 
     static void _chooseFromMenu(short number){
@@ -85,7 +86,8 @@ class clsMainScreen : protected clsScreen {
                 _BackToMenu();
                 break;
             case enOptions::EXIST: 
-                _ShowLoginScreen();
+                system("cls");
+                _Logout();
                 break;
                 default:
                 break;
