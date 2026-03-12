@@ -5,16 +5,21 @@ using namespace std;
 #include "inputValidate/clsInputValidate.h"
 #include "../clsScreen.h"
 #include "./clsTransactionsScreen.h"
+#include "./users/clsShowUsersListScreen.h"
+#include "./users/clsAddUserScreen.h"
+#include "./users/clsFindUserScreen.h"
+#include "./users/clsUpdateUserScreen.h"
+#include "./users/clsDeleteUserScreen.h"
 
 class clsUsersScreen : protected clsScreen {
     enum enTransactions {DEPOSIT = 1, WITHDRAW, TOTALBALANCE, MAINMENU};
-    enum enUsersOptions {SHOW_USER = 1, ADD_USER, DELETE_USER, UPDATE_USER, FIND_USER, USERS_EXIST};
+    enum enUsersOptions {SHOW_USER = 1, ADD_USER, UPDATE_USER,DELETE_USER, FIND_USER, USERS_EXIST};
 
     static void _ShowUserListScreen(){
-        cout << "show user list" << endl;
+        clsShowUsersListScreen::ShowClientsList();
     }
     static void _AddNewUserScreen(){
-        cout << "add new user screen" << endl;
+        clsAddUserScreen::AddNewUser();
     }
     static void _FindUserScreen(){
         cout << "find user screen" << endl;
@@ -23,7 +28,7 @@ class clsUsersScreen : protected clsScreen {
         cout << "delete user screen" << endl;
     }
     static void _UpdateUserScreen(){
-        cout << "update user screen" << endl;
+        clsUpdateUserScreen::UpdateUser();
     }
 
     static void _backToUsersMenue(){
@@ -73,8 +78,8 @@ class clsUsersScreen : protected clsScreen {
                 cout << clsUtil::Tabs(5) <<"==================================================\n";
                 cout << clsUtil::Tabs(5) << "[1] Users List.\n";
                 cout << clsUtil::Tabs(5) << "[2] Add New User.\n";
-                cout << clsUtil::Tabs(5) << "[3] Delete User.\n";
-                cout << clsUtil::Tabs(5) << "[4] Update User Info.\n";
+                cout << clsUtil::Tabs(5) << "[3] Update User Info.\n";
+                cout << clsUtil::Tabs(5) << "[4] Delete User.\n";
                 cout << clsUtil::Tabs(5) << "[5] Find User.\n";
                 cout << clsUtil::Tabs(5) << "[6] Main Menu." << endl;
                 cout << clsUtil::Tabs(5) <<"==================================================\n";

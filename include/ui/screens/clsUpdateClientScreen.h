@@ -4,7 +4,7 @@ using namespace std;
 #include "inputValidate/clsInputValidate.h"
 #include "../clsScreen.h"
 #include "../../../include/models/clsBankClient.h"
-#include "./clsUserInfoOptions.h"
+#include "./clsClientInfoOptions.h"
 class clsUpdateClientScreen : protected clsScreen  {
     static void _print(clsBankClient client){
         cout << "\nClient Card:";
@@ -28,7 +28,7 @@ class clsUpdateClientScreen : protected clsScreen  {
             }
             clsBankClient client = clsBankClient::Find(accountNumber);
             _print(client);
-            clsUserInfoOptions::chooseWhatToUpdate(client, false);
+            clsClientInfoOptions::chooseWhatToUpdate(client, false);
 
             if(client.Save() == clsBankClient::enSaveResult::svSucceeded){
                 _print(client);

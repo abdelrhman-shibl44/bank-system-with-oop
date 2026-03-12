@@ -13,7 +13,9 @@ using namespace std;
 #include "./screens/transactions/clsDepositScreen.h"
 #include "./screens/transactions/clsWithdrawScreen.h"
 #include "./screens/transactions/clsTotalBalanceScreen.h"
+#include "./screens/users/clsUpdateUserScreen.h"
 #include "./screens/clsUsersScreen.h"
+
 
 class clsMainScreen : protected clsScreen {
     enum enOptions {SHOW = 1, ADD, DELETE, UPDATE, FIND, TRANSACTIONS, MANAGE_USERS, EXIST};
