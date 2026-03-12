@@ -18,6 +18,7 @@ class clsClientsListScreen : protected clsScreen {
     public: 
         static void ShowClientsList(){
             system("cls");
+            if(!checkAccessRights(clsUser::enUserPermissions::P_LIST_CLIENTS)) return;
             vector<clsBankClient> vClients =  clsBankClient::GetClientsList();
             string title = "Clients List Screen";
             string subTitle= "Clients (" + to_string(vClients.size()) + ")";

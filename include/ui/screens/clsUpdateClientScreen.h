@@ -20,6 +20,8 @@ class clsUpdateClientScreen : protected clsScreen  {
     }
     public:
         static void UpdateClient(){
+            system("cls");
+            if(!checkAccessRights(clsUser::enUserPermissions::P_UPDATE_CLIENTS)) return;
             _DrawScreenHeader("Update Client Screen");
             string accountNumber =  clsInputValidate::readString("\nPlease Enter the Account number you want to update? ");
             while(!clsBankClient::isClientExist(accountNumber)){

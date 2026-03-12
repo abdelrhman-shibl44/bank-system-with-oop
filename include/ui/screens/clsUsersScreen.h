@@ -73,6 +73,7 @@ class clsUsersScreen : protected clsScreen {
             static void showManageUsersMenu(){
                 system("cls");
                 _DrawScreenHeader("Manage Users Screen");
+                if(!checkAccessRights(clsUser::enUserPermissions::P_MANAGE_USERS)) return;
                 cout << clsUtil::Tabs(5) <<"==================================================\n";
                 cout << clsUtil::Tabs(5) << "\t\tUsers Menu Screen\n";
                 cout << clsUtil::Tabs(5) <<"==================================================\n";

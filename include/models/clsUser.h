@@ -41,8 +41,8 @@ class clsUser : public clsPerson{
 
     public:
         enum enUserPermissions {
-        ALL_P = -1, P_LIST_USERS = 1, P_ADD_USERS = 2, P_DELETE_USERS = 4,
-        P_UPDATE_USERS = 8, P_FIND_USERS = 16 , P_TRANSACTIONS = 32, P_MANAGE_USERS = 64 };
+        ALL_P = -1, P_LIST_CLIENTS = 1, P_ADD_CLIENTS = 2, P_DELETE_CLIENTS = 4,
+        P_UPDATE_CLIENTS = 8, P_FIND_CLIENTS = 16 , P_TRANSACTIONS = 32, P_MANAGE_USERS = 64 };
         clsUser(enMode mode,string firstname, string lastname, string email, string phone, string userName, string password, int permissions)
         :clsPerson(firstname, lastname, email, phone){
             _mode = mode;
@@ -70,9 +70,9 @@ class clsUser : public clsPerson{
             return _permissions;
         }
 
-        bool checkIfHasPermissions(enUserPermissions permissoin){
-            if(getPermissions() == enUserPermissions::ALL_P) return true;
-            if((permissoin&getPermissions()) == permissoin) return true;
+        bool checkAccessRights(enUserPermissions permissoin){
+            if(this->_permissions == enUserPermissions::ALL_P) return true;
+            if((permissoin& this->_permissions) == permissoin) return true;
             return false;
         }
 

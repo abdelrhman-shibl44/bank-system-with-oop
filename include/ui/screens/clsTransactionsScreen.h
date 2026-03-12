@@ -55,8 +55,9 @@ class clsTransactionsScreen : protected clsScreen {
         
         public:
             static void showTransactionMenu(){
-            _DrawScreenHeader("Transactions Screen");
             system("cls");
+            _DrawScreenHeader("Transactions Screen");
+            if(!checkAccessRights(clsUser::enUserPermissions::P_TRANSACTIONS)) return;
             cout << clsUtil::Tabs(5) <<"==================================================\n";
             cout << clsUtil::Tabs(5) << "\t\tTransactions Menu Screen\n";
             cout << clsUtil::Tabs(5) <<"==================================================\n";

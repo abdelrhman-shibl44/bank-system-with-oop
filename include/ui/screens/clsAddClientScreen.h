@@ -23,6 +23,8 @@ class clsAddClientScreen : protected clsScreen  {
     
     public: 
         static void AddNewClient(){
+            system("cls");
+            if(!checkAccessRights(clsUser::enUserPermissions::P_ADD_CLIENTS)) return;
             _DrawScreenHeader("Add New Client Screen");
             string accountNumber =  clsInputValidate::readString("\nEnter a new Account Number? ");
             while(clsBankClient::isClientExist(accountNumber)){

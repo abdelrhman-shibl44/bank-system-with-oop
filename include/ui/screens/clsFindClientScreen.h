@@ -16,6 +16,8 @@ class clsFindClientScreen : protected clsScreen  {
     }
     public:
         static void FindClient(){
+            system("cls");
+            if(!checkAccessRights(clsUser::enUserPermissions::P_FIND_CLIENTS)) return;
             _DrawScreenHeader("Update Client Screen");
             string accountNumber =  clsInputValidate::readString("\nWhat Account Number You're looking for ? ");
             while(!clsBankClient::isClientExist(accountNumber)){

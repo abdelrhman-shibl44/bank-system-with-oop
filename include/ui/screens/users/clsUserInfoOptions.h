@@ -63,15 +63,15 @@ class clsUserInfoOptions : protected clsScreen {
 
             cout << "\nDo you want to give access to: \n ";
             answer = clsInputValidate::readChar("\n Show Client List y/n? ");
-                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_LIST_USERS);
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_LIST_CLIENTS);
             answer = clsInputValidate::readChar("\n Add new Client y/n? ");
-                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_ADD_USERS);
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_ADD_CLIENTS);
             answer = clsInputValidate::readChar("\n Delete Client y/n? ");
-                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_DELETE_USERS);
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_DELETE_CLIENTS);
             answer = clsInputValidate::readChar("\n Update Client y/n? ");
-                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_UPDATE_USERS);
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_UPDATE_CLIENTS);
             answer = clsInputValidate::readChar("\n Find Client y/n? ");
-                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_FIND_USERS);
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_FIND_CLIENTS);
             answer = clsInputValidate::readChar("\n Transactions y/n? ");
                 _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_TRANSACTIONS);
             answer = clsInputValidate::readChar("\n Manage Users y/n? ");

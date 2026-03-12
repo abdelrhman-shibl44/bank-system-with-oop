@@ -19,6 +19,8 @@ class clsDeleteClientScreen : protected clsScreen  {
     }
     public: 
         static void DeleteClient(){
+            system("cls");
+            if(!checkAccessRights(clsUser::enUserPermissions::P_DELETE_CLIENTS)) return;
             _DrawScreenHeader("Delete Client Screen");
             string accountNumber =  clsInputValidate::readString("\nEnter a an Account Number to delete? ");
             while(!clsBankClient::isClientExist(accountNumber)){
