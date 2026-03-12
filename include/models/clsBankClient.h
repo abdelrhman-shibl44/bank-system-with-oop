@@ -173,6 +173,21 @@ class clsBankClient: public clsPerson {
             return totalBalance;
         }
 
+        void Deposit(double depositAmount){
+            _accountBalance += depositAmount;
+            Save();
+        }
+        
+        bool WithDraw(double withDrawAmount){
+            if(withDrawAmount > _accountBalance ){
+                return false;
+            }else{
+                _accountBalance -= withDrawAmount;
+                Save();
+            }
+            return true;
+        }
+
         enum enSaveResult {svFaild, svSucceeded};
         enSaveResult Save(){
             switch (_mode){

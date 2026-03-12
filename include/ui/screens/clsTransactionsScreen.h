@@ -5,17 +5,20 @@ using namespace std;
 #include "inputValidate/clsInputValidate.h"
 #include "../clsScreen.h"
 #include "../clsMainScreen.h"
+#include "./transactions/clsDepositScreen.h"
+#include "./transactions/clsWithdrawScreen.h"
+#include "./transactions/clsTotalBalanceScreen.h"
 class clsTransactionsScreen : protected clsScreen {
     enum enTransactions {DEPOSIT = 1, WITHDRAW, TOTALBALANCE, MAINMENU};
 
     static void _ShowDepositScreen(){
-        cout << "depositScreen Will be here" << endl;
+        clsDepositScreen::Deposit();
     }
     static void _ShowWithdrawScreen(){
-        cout << "withdrawScreen Will be here" << endl;
+        clsWithDrawScreen::Withdraw();
     }
     static void _ShowTotalBalancesScreen(){
-        cout << "TotalBalance Will be here" << endl;
+        clsTotalBalanceScreen::ShowTotalBalances();
     }
     
     static void _BackToTransactionMenu(){
@@ -54,14 +57,14 @@ class clsTransactionsScreen : protected clsScreen {
             static void showTransactionMenu(){
             _DrawScreenHeader("Transactions Screen");
             system("cls");
-            cout <<"==================================================\n";
-            cout << "\t\tTransactions Menu Screen\n";
-            cout <<"==================================================\n";
-            cout << "\t[1] Deposit.\n"
-                    "\t[2] Withdraw.\n"
-                    "\t[3] Total Balances.\n"
-                    "\t[4] Main Menu.\n";
-            cout <<"==================================================\n";
+            cout << clsUtil::Tabs(5) <<"==================================================\n";
+            cout << clsUtil::Tabs(5) << "\t\tTransactions Menu Screen\n";
+            cout << clsUtil::Tabs(5) <<"==================================================\n";
+            cout << clsUtil::Tabs(5) << "\t[1] Deposit.\n";
+            cout << clsUtil::Tabs(5) << "\t[2] Withdraw.\n";
+            cout << clsUtil::Tabs(5) << "\t[3] Total Balances.\n";
+            cout << clsUtil::Tabs(5) << "\t[4] Main Menu.\n";
+            cout << clsUtil::Tabs(5) <<"==================================================\n";
             short chosenOption = clsInputValidate::readDblNumberBetween(1,4, "Choose what do you want to do? [1 to 4]?");
             _chooseTransaction(chosenOption);
     }
