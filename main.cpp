@@ -1,6 +1,8 @@
-#include "./include/ui/clsMainScreen.h"
+#include "./include/ui/screens/login/clsLoginScreen.h"
 
 int main(){
-        clsMainScreen::ShowMenuScreen();
+    while(true){
+        clsLoginScreen::Login();
+    }
     return 0;
 }

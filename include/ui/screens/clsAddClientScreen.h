@@ -4,19 +4,10 @@ using namespace std;
 #include "inputValidate/clsInputValidate.h"
 #include "../clsScreen.h"
 #include "../../../include/models/clsBankClient.h"
-#include "./clsUserInfoOptions.h"
+#include "./clsClientInfoOptions.h"
 #include <iomanip>
 class clsAddClientScreen : protected clsScreen  {
     enum enOptions {SHOW = 1, ADD, DELETE, UPDATE, FIND, TRANSACTIONS, MANAGE_USERS, EXIST};
-    static void _printClientData(clsBankClient client){
-        cout << "| " << left << setw(20) <<  client.getAccountNumber();
-        cout << "| " << left << setw(12) <<  client.getFirstName();
-        cout << "| " << left << setw(15) <<  client.getPhone();
-        cout << "| " << left << setw(25) <<  client.getEmail();
-        cout << "| " << left << setw(10) <<  client.getPinCode();
-        cout << "| " << left << setw(15) <<  client.getAccountBalance() << endl;   
-    }
-
     static void _print(clsBankClient client){
             cout << "\nClient Card:";
             cout << "\nFirstName    : " << client.getFirstName();
@@ -32,6 +23,8 @@ class clsAddClientScreen : protected clsScreen  {
     
     public: 
         static void AddNewClient(){
+            system("cls");
+            if(!checkAccessRights(clsUser::enUserPermissions::P_ADD_CLIENTS)) return;
             _DrawScreenHeader("Add New Client Screen");
             string accountNumber =  clsInputValidate::readString("\nEnter a new Account Number? ");
             while(clsBankClient::isClientExist(accountNumber)){
@@ -40,7 +33,7 @@ class clsAddClientScreen : protected clsScreen  {
             }
 
             clsBankClient client = clsBankClient::_getAddClientObj(accountNumber);
-            clsUserInfoOptions::chooseWhatToUpdate(client, true);
+            clsClientInfoOptions::chooseWhatToUpdate(client, true);
             clsBankClient::enSaveResult result = client.Save();
             
             if(result == clsBankClient::enSaveResult::svSucceeded){

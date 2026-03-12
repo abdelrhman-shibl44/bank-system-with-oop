@@ -5,7 +5,7 @@ using namespace std;
 #include "../clsScreen.h"
 #include "../../../include/models/clsBankClient.h"
 #include <iomanip>
-class clsUserInfoOptions : protected clsScreen {
+class clsClientInfoOptions : protected clsScreen {
     enum enInput {FirstName = 1, LastName, Email, Phone, PinCode, AccountBalance, All, Exist};
     static void _readClientInfo(enInput input,clsBankClient& client,short remainingFields){
         switch (input){
