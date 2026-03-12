@@ -13,6 +13,7 @@ using namespace std;
 #include "./screens/transactions/clsDepositScreen.h"
 #include "./screens/transactions/clsWithdrawScreen.h"
 #include "./screens/transactions/clsTotalBalanceScreen.h"
+#include "./screens/clsUsersScreen.h"
 
 class clsMainScreen : protected clsScreen {
     enum enOptions {SHOW = 1, ADD, DELETE, UPDATE, FIND, TRANSACTIONS, MANAGE_USERS, EXIST};
@@ -43,9 +44,7 @@ class clsMainScreen : protected clsScreen {
     }
     
     static void _ShowManageUsersMenu(){
-        system("cls");
-        cout << "will implement User manage menu \n";
-        _BackToMenu();
+        clsUsersScreen::showManageUsersMenu();
     }
     static void _ShowLoginScreen(){
         system("cls");
@@ -53,7 +52,7 @@ class clsMainScreen : protected clsScreen {
         _BackToMenu();
     }
 
-    static short _chooseFromMenu(short number){
+    static void _chooseFromMenu(short number){
         switch ((enOptions) number){
             case enOptions::SHOW: 
                 ShowClientsListScreen();
@@ -99,13 +98,13 @@ class clsMainScreen : protected clsScreen {
             cout << clsUtil::Tabs(7) <<  "Main Menu Screen\n";
             cout << clsUtil::Tabs(5) <<"==================================================\n";
             cout << clsUtil::Tabs(5) << "[1] Show Client List.\n"
-            << clsUtil::Tabs(5) << "[2] Add New Client.\n"
-            << clsUtil::Tabs(5) << "[3] Delete Client.\n"
-            << clsUtil::Tabs(5) << "[4] Update Client Info.\n"
-            << clsUtil::Tabs(5) << "[5] Find Client.\n"
-            << clsUtil::Tabs(5) << "[6] Transactions.\n"
-            << clsUtil::Tabs(5) << "[7] Manage Users.\n"
-            << clsUtil::Tabs(5) << "[8] Logout." << endl;
+                    << clsUtil::Tabs(5) << "[2] Add New Client.\n"
+                    << clsUtil::Tabs(5) << "[3] Delete Client.\n"
+                    << clsUtil::Tabs(5) << "[4] Update Client Info.\n"
+                    << clsUtil::Tabs(5) << "[5] Find Client.\n"
+                    << clsUtil::Tabs(5) << "[6] Transactions.\n"
+                    << clsUtil::Tabs(5) << "[7] Manage Users.\n"
+                    << clsUtil::Tabs(5) << "[8] Logout." << endl;
             cout << clsUtil::Tabs(5) <<"==================================================\n";
         short chosenOption = clsInputValidate::readDblNumberBetween(1,8, "\t\t\t\t\tChoose what do you want to do? [1 to 8]? ");
         _chooseFromMenu(chosenOption);
