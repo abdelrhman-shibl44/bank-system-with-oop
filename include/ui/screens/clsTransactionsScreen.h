@@ -8,8 +8,9 @@ using namespace std;
 #include "./transactions/clsDepositScreen.h"
 #include "./transactions/clsWithdrawScreen.h"
 #include "./transactions/clsTotalBalanceScreen.h"
+#include "./transactions/clsTransferScreen.h"
 class clsTransactionsScreen : protected clsScreen {
-    enum enTransactions {DEPOSIT = 1, WITHDRAW, TOTALBALANCE, MAINMENU};
+    enum enTransactions {DEPOSIT = 1, WITHDRAW, TOTALBALANCE, TRANSFER, MAINMENU};
 
     static void _ShowDepositScreen(){
         clsDepositScreen::Deposit();
@@ -19,6 +20,9 @@ class clsTransactionsScreen : protected clsScreen {
     }
     static void _ShowTotalBalancesScreen(){
         clsTotalBalanceScreen::ShowTotalBalances();
+    }
+    static void _ShowTransferScreen(){
+        clsTransferScreen::TransferScreen();
     }
     
     static void _BackToTransactionMenu(){
@@ -44,6 +48,10 @@ class clsTransactionsScreen : protected clsScreen {
             _ShowTotalBalancesScreen();
             _BackToTransactionMenu();
             break;
+            case enTransactions::TRANSFER :
+            system("cls");
+            _ShowTransferScreen();
+            _BackToTransactionMenu();
             case enTransactions::MAINMENU :
                 //will direct to main menu screen;
             break;
@@ -57,16 +65,17 @@ class clsTransactionsScreen : protected clsScreen {
             static void showTransactionMenu(){
             system("cls");
             _DrawScreenHeader("Transactions Screen");
-            if(!checkAccessRights(clsUser::enUserPermissions::P_TRANSACTIONS)) return;
+            // if(!checkAccessRights(clsUser::enUserPermissions::P_TRANSACTIONS)) return;
             cout << clsUtil::Tabs(5) <<"==================================================\n";
             cout << clsUtil::Tabs(5) << "\t\tTransactions Menu Screen\n";
             cout << clsUtil::Tabs(5) <<"==================================================\n";
             cout << clsUtil::Tabs(5) << "\t[1] Deposit.\n";
             cout << clsUtil::Tabs(5) << "\t[2] Withdraw.\n";
             cout << clsUtil::Tabs(5) << "\t[3] Total Balances.\n";
-            cout << clsUtil::Tabs(5) << "\t[4] Main Menu.\n";
+            cout << clsUtil::Tabs(5) << "\t[4] Transfer.\n";
+            cout << clsUtil::Tabs(5) << "\t[5] Main Menu.\n";
             cout << clsUtil::Tabs(5) <<"==================================================\n";
-            short chosenOption = clsInputValidate::readDblNumberBetween(1,4, "Choose what do you want to do? [1 to 4]?");
+            short chosenOption = clsInputValidate::readDblNumberBetween(1,5, "Choose what do you want to do? [1 to 5]?");
             _chooseTransaction(chosenOption);
     }
 };
