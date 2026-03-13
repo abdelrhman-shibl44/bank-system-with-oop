@@ -25,7 +25,7 @@ class clsDeleteUserScreen : protected clsScreen  {
             _printUserData(User);
             char answer = clsInputValidate::readChar("Are you sure you want to delete this User? ");
             if(tolower(answer) == 'y'){
-                if(User.Delete(accountNumber)){
+                if(User.Delete()){
                     cout << "User Deleted Successfully :) ";
                     _printUserData(User);
                 }else{

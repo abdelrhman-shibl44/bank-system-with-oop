@@ -16,11 +16,12 @@ using namespace std;
 #include "./screens/users/clsUpdateUserScreen.h"
 #include "./screens/clsUsersScreen.h"
 #include "./screens/login/clsLoginScreen.h"
+#include "./screens/login/clsRegisterLoginScreen.h"
 #include "./global.h"
 
 
 class clsMainScreen : protected clsScreen {
-    enum enOptions {SHOW = 1, ADD, DELETE, UPDATE, FIND, TRANSACTIONS, MANAGE_USERS, EXIST};
+    enum enOptions {SHOW = 1, ADD, DELETE, UPDATE, FIND, TRANSACTIONS, MANAGE_USERS,LOGIN_REGISTER, EXIST};
     static void _BackToMenu(){
         cout << "Press any key to go back to the Menu :)" << endl;
         system("pause>0");
@@ -49,6 +50,9 @@ class clsMainScreen : protected clsScreen {
     
     static void _ShowManageUsersMenu(){
         clsUsersScreen::showManageUsersMenu();
+    }
+    static void _ShowLoginRegisterScreen(){
+        clsRegisterLoginScreen::LoggedUsersInfo();
     }
     static void _Logout(){
         currUser = clsUser::Find("", "");
@@ -85,6 +89,10 @@ class clsMainScreen : protected clsScreen {
                 _ShowManageUsersMenu();
                 _BackToMenu();
                 break;
+            case enOptions::LOGIN_REGISTER :
+                _ShowLoginRegisterScreen();
+                _BackToMenu();
+                break;
             case enOptions::EXIST: 
                 system("cls");
                 _Logout();
@@ -108,9 +116,10 @@ class clsMainScreen : protected clsScreen {
                     << clsUtil::Tabs(5) << "[5] Find Client.\n"
                     << clsUtil::Tabs(5) << "[6] Transactions.\n"
                     << clsUtil::Tabs(5) << "[7] Manage Users.\n"
-                    << clsUtil::Tabs(5) << "[8] Logout." << endl;
+                    << clsUtil::Tabs(5) << "[8] Login Register.\n"
+                    << clsUtil::Tabs(5) << "[9] Logout." << endl;
             cout << clsUtil::Tabs(5) <<"==================================================\n";
-        short chosenOption = clsInputValidate::readDblNumberBetween(1,8, "\t\t\t\t\tChoose what do you want to do? [1 to 8]? ");
+        short chosenOption = clsInputValidate::readDblNumberBetween(1,9, "\t\t\t\t\tChoose what do you want to do? [1 to 9]? ");
         _chooseFromMenu(chosenOption);
     }
 };

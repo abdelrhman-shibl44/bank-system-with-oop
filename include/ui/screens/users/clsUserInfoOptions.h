@@ -76,6 +76,8 @@ class clsUserInfoOptions : protected clsScreen {
                 _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_TRANSACTIONS);
             answer = clsInputValidate::readChar("\n Manage Users y/n? ");
                 _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_MANAGE_USERS);
+            answer = clsInputValidate::readChar("\n List Logs y/n? ");
+                _addNewPermission(answer, permissions, clsUser::enUserPermissions::P_LIST_LOGS);
             return permissions;
         }
     public:
