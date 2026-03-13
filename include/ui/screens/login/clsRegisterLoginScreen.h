@@ -16,7 +16,7 @@ class clsRegisterLoginScreen : protected clsScreen {
     public: 
         static void LoggedUsersInfo(){
             system("cls");
-            if(!checkAccessRights(clsUser::enUserPermissions::P_LIST_LOGS)) return;
+            if(!checkAccessRights(clsUser::enUserPermissions::P_LOGIN_LOGS)) return;
             vector<clsUser::stLoginRegisterRecord> vLoggedUser = clsUser::GetLoggedUserInfo();
             string title = "LoggedIn users List Screen";
             string subTitle= "LoggedIn users (" + to_string(vLoggedUser.size()) + ")";
