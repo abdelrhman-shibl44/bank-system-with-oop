@@ -188,6 +188,14 @@ class clsBankClient: public clsPerson {
             return true;
         }
 
+        bool Transfer(double transferAmount, clsBankClient &toClient){
+            if(WithDraw(transferAmount)){
+                toClient.Deposit(transferAmount);
+                return true;
+            }
+            return false;
+        }
+
         enum enSaveResult {svFaild, svSucceeded};
         enSaveResult Save(){
             switch (_mode){
