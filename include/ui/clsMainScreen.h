@@ -119,7 +119,7 @@ class clsMainScreen : protected clsScreen {
                     << clsUtil::Tabs(5) << "[8] Login Register.\n"
                     << clsUtil::Tabs(5) << "[9] Logout." << endl;
             cout << clsUtil::Tabs(5) <<"==================================================\n";
-        short chosenOption = clsInputValidate::readDblNumberBetween(1,9, "\t\t\t\t\tChoose what do you want to do? [1 to 9]? ");
+        short chosenOption = clsInputValidate::readNumberBetween<short>(1,9, "\t\t\t\t\tChoose what do you want to do? [1 to 9]? ");
         _chooseFromMenu(chosenOption);
     }
 };

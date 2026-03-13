@@ -25,7 +25,7 @@ class clsDepositScreen : protected clsScreen  {
             }
             clsBankClient client = clsBankClient::Find(accountNumber);
             _printClientData(client);
-            double depositAmount = clsInputValidate::readDblNumber("Please Enter Deposit Amount ?");
+            double depositAmount = clsInputValidate::readNumber<double>("Please Enter Deposit Amount ?");
             char answer = clsInputValidate::readChar("Are you sure you want to make this transaction y/n ?");
             if(tolower(answer) == 'y'){
                 client.Deposit(depositAmount);
