@@ -25,7 +25,7 @@ class clsWithDrawScreen : protected clsScreen  {
             }
             clsBankClient client = clsBankClient::Find(accountNumber);
             _printClientData(client);
-            double withdrawAmount = clsInputValidate::readDblNumber("Please Enter Withdraw Amount ?");
+            double withdrawAmount = clsInputValidate::readNumber<double>("Please Enter Withdraw Amount ?");
             char answer = clsInputValidate::readChar("Are you sure you want to make this transaction y/n ?");
             if(tolower(answer) == 'y'){
                 if(!client.WithDraw(withdrawAmount)){

@@ -81,7 +81,7 @@ class clsUsersScreen : protected clsScreen {
                 cout << clsUtil::Tabs(5) << "[5] Find User.\n";
                 cout << clsUtil::Tabs(5) << "[6] Main Menu." << endl;
                 cout << clsUtil::Tabs(5) <<"==================================================\n";
-                short chosenOption = clsInputValidate::readIntNumberBetween(1,6,"\t\t\t\t\tChoose what do you want to do? [1 to 6]?");
+                short chosenOption = clsInputValidate::readNumberBetween<short>(1,6,"\t\t\t\t\tChoose what do you want to do? [1 to 6]?");
                 _usersMenue(chosenOption);
             }
 };

@@ -37,7 +37,7 @@ class clsTransferScreen : protected clsScreen  {
             clsBankClient client2 = clsBankClient::Find(accountNumber2);
             _printClientData(client2);
 
-            double transferAmount = clsInputValidate::readDblNumber("Please Enter Transfer Amount ?");
+            double transferAmount = clsInputValidate::readNumber<double>("Please Enter Transfer Amount ?");
             char answer = clsInputValidate::readChar("Are you sure you want to make this transaction y/n ?");
 
             if(tolower(answer) == 'y'){

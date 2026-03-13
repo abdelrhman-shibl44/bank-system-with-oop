@@ -86,7 +86,7 @@ class clsTransactionsScreen : protected clsScreen {
             cout << clsUtil::Tabs(5) << "\t[5] Transfer Log.\n";
             cout << clsUtil::Tabs(5) << "\t[6] Main Menu.\n";
             cout << clsUtil::Tabs(5) <<"==================================================\n";
-            short chosenOption = clsInputValidate::readDblNumberBetween(1,6, "Choose what do you want to do? [1 to 6]?");
+            short chosenOption = clsInputValidate::readNumberBetween<short>(1,6, "Choose what do you want to do? [1 to 6]?");
             _chooseTransaction(chosenOption);
     }
 };

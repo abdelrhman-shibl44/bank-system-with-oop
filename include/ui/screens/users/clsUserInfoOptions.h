@@ -86,7 +86,7 @@ class clsUserInfoOptions : protected clsScreen {
         static void chooseWhatToUpdate(clsUser& user, bool add){
             int number;
             do{
-                add ? number = 7 : number = clsInputValidate::readDblNumberBetween(1,8,
+                add ? number = 7 : number = clsInputValidate::readNumberBetween<int>(1,8,
                     "\nChoose a Field to Update\n\n"
                     "[1] FirstName        [2] LastName\n"
                     "[3] Email            [4] Phone\n"

@@ -25,7 +25,7 @@ class clsClientInfoOptions : protected clsScreen {
             client.setPinCode(clsInputValidate::readString("Enter PinCode: "));
             break;
         case enInput::AccountBalance :
-            client.setAccountBalance(clsInputValidate::readDblNumber("Enter Account Balance: "));
+            client.setAccountBalance(clsInputValidate::readNumber<double>("Enter Account Balance: "));
             break;
         case enInput::All :
                 _readClientInfo(enInput::FirstName, client, remainingFields - 1);
@@ -47,7 +47,7 @@ class clsClientInfoOptions : protected clsScreen {
         static void chooseWhatToUpdate(clsBankClient& client, bool add){
             int number;
             do{
-                add ? number = 7 : number = clsInputValidate::readDblNumberBetween(1,8,
+                add ? number = 7 : number = clsInputValidate::readNumberBetween<int>(1,8,
                     "\nChoose a Field to Update\n\n"
                     "[1] FirstName        [2] LastName\n"
                     "[3] Email            [4] Phone\n"
