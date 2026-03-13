@@ -25,7 +25,7 @@ class clsLoginScreen : protected clsScreen  {
                     printf("you have %d trials to login\n", 3 - FaildTrials);
                 }
             }while(!userExist);
-            currUser._RegisterLoginLog();
+            currUser.RegisterLoginLog();
             clsMainScreen::ShowMenuScreen();
     }
     public: 
