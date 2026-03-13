@@ -8,6 +8,17 @@
 using namespace std;
 
 class clsBankClient: public clsPerson {
+    public: 
+    struct stRegisterTransferLogs{
+        string DateTime;
+        string accountNubmer1;
+        string accountNubmer2;
+        double transferAmount;
+        double client1Amount;
+        double client2Amount;
+        string userName;
+        int Permissions;
+    };
     private:
         enum enMode {EmptyMode = 0, UpdateMode, ADDMode, DeleteMode};
         enMode _mode;
@@ -32,6 +43,7 @@ class clsBankClient: public clsPerson {
                 to_string(clientData.getAccountBalance())
             );
         }
+
         static clsBankClient _getEmptyClientObj(){
             return clsBankClient(enMode::EmptyMode, "", "", "", "", "", "", 0);
         }
@@ -85,6 +97,7 @@ class clsBankClient: public clsPerson {
             }
         }
 
+
         void _Update(){
             vector<clsBankClient> vClients =  _LoadClientsFromFile();
             for(clsBankClient &client :vClients){
@@ -103,9 +116,49 @@ class clsBankClient: public clsPerson {
             _SaveDataToFile(vClients);
         }
 
+        string _convertTransferRecordToLine(clsBankClient client2, double transferAmount,  string delim = "#//#"){
+            return clsDate::GetSystemDateTimeString() + delim +
+            this->_accountNumber + delim +
+            client2._accountNumber + delim +
+            to_string(transferAmount) + delim +
+            to_string(this->_accountBalance) + delim + 
+            to_string(client2._accountBalance)+ delim + 
+            currUser.getUserName() + delim + 
+            to_string(currUser.getPermissions());
+        }
+
+        static stRegisterTransferLogs _convertTransferLineToRecord(string transferLine, string delim = "#//#"){
+            vector<string> transferRecord = clsString::split(transferLine,"#//#");
+            stRegisterTransferLogs transferLogs;
+            transferLogs.DateTime = transferRecord[0],
+            transferLogs.accountNubmer1 = transferRecord[1],
+            transferLogs.accountNubmer2 = transferRecord[2],
+            transferLogs.transferAmount = stod(transferRecord[3]),
+            transferLogs.client1Amount =  stod(transferRecord[4]),
+            transferLogs.client2Amount =  stod(transferRecord[5]),
+            transferLogs.userName = transferRecord[6];
+            return transferLogs;
+        };
+
+        static vector<stRegisterTransferLogs> _LoadTransfersLogsFromFile(){
+            fstream file;
+            vector<stRegisterTransferLogs> vTransferLogs;
+            file.open("transferLogs.txt", ios::in);
+            if(file.is_open()){
+                string line;
+                while(getline(file, line)){
+                    stRegisterTransferLogs  client =  _convertTransferLineToRecord(line);
+                    vTransferLogs.push_back(client);
+                }
+                file.close();
+            }
+
+            return vTransferLogs;
+        };
+
     public:
         clsBankClient( enMode mode, string firstname, string lastname, string email, string phone, string accountNumber, string pinCode, double accountBalance) 
-        :clsPerson(firstname, lastname, email, phone){
+        : clsPerson(firstname, lastname, email, phone) {
             this->_mode = mode;
             this->_pinCode = pinCode;
             this->_accountNumber = accountNumber;
@@ -187,13 +240,27 @@ class clsBankClient: public clsPerson {
             }
             return true;
         }
-
+        
+        void SaveToTransferLogs(clsBankClient client2, double transferAmount){
+            string line =  _convertTransferRecordToLine(client2, transferAmount);
+            fstream file;
+            file.open("transferLogs.txt", ios::out | ios::app);
+            if(file.is_open()){
+                file << line << endl;
+                file.close();        
+            }
+        }
         bool Transfer(double transferAmount, clsBankClient &toClient){
             if(WithDraw(transferAmount)){
                 toClient.Deposit(transferAmount);
+                SaveToTransferLogs(toClient, transferAmount);
                 return true;
             }
             return false;
+        }
+
+        static vector<stRegisterTransferLogs> GetTransferLogs(){
+            return _LoadTransfersLogsFromFile();
         }
 
         enum enSaveResult {svFaild, svSucceeded};
