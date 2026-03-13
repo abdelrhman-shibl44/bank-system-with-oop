@@ -3,7 +3,7 @@ using namespace std;
 #include <iostream>
 #include "../../clsScreen.h"
 #include "../../../../include/models/clsBankClient.h"
-#include "../clsClientsListScreen.h"
+#include "../clients/clsClientsListScreen.h"
 class clsTotalBalanceScreen : protected clsScreen  {
     public: 
     static void ShowTotalBalances(){

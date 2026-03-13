@@ -2,8 +2,8 @@
 using namespace std;
 #include <iostream>
 #include "inputValidate/clsInputValidate.h"
-#include "../clsScreen.h"
-#include "../../../include/models/clsBankClient.h"
+#include "../../clsScreen.h"
+#include "../../../models/clsBankClient.h"
 #include <iomanip>
 class clsClientInfoOptions : protected clsScreen {
     enum enInput {FirstName = 1, LastName, Email, Phone, PinCode, AccountBalance, All, Exist};

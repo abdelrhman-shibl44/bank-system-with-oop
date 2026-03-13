@@ -1,8 +1,8 @@
 #pragma once
 using namespace std;
 #include <iostream>
-#include "../clsScreen.h"
-#include "../../../include/models/clsBankClient.h"
+#include "../../clsScreen.h"
+#include "../../../models/clsBankClient.h"
 #include <iomanip>
 class clsClientsListScreen : protected clsScreen {
     enum enOptions {SHOW = 1, ADD, DELETE, UPDATE, FIND, TRANSACTIONS, MANAGE_USERS, EXIST};

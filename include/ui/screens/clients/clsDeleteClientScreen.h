@@ -2,8 +2,8 @@
 using namespace std;
 #include <iostream>
 #include "inputValidate/clsInputValidate.h"
-#include "../clsScreen.h"
-#include "../../../include/models/clsBankClient.h"
+#include "../../clsScreen.h"
+#include "../../../models/clsBankClient.h"
 class clsDeleteClientScreen : protected clsScreen  {
     static void _print(clsBankClient client){
             cout << "\nClient Card:";
