@@ -47,7 +47,7 @@ class clsUser : public clsPerson{
             string line;
             while(getline(file, line)){
                 clsUser user =  _convertLineToRecord(line);
-                if(user._userName == Username && (!WithPassword || user._password == Password)){
+                if(user._userName == Username && (!WithPassword ||  clsString::decryptText(user._password, 5) == Password)){
                     file.close();
                     return user;
                 }
@@ -86,7 +86,7 @@ class clsUser : public clsPerson{
     public:
         enum enUserPermissions {
         ALL_P = -1, P_LIST_CLIENTS = 1, P_ADD_CLIENTS = 2, P_DELETE_CLIENTS = 4,
-        P_UPDATE_CLIENTS = 8, P_FIND_CLIENTS = 16 , P_TRANSACTIONS = 32, P_MANAGE_USERS = 64, P_LIST_LOGS = 128 };
+        P_UPDATE_CLIENTS = 8, P_FIND_CLIENTS = 16 , P_TRANSACTIONS = 32, P_MANAGE_USERS = 64, P_LOGIN_LOGS = 128, P_TRANSFER_LOGS = 256};
         clsUser(enMode mode,string firstname, string lastname, string email, string phone, string userName, string password, int permissions)
         :clsPerson(firstname, lastname, email, phone){
             _mode = mode;
@@ -102,7 +102,7 @@ class clsUser : public clsPerson{
             return _userName;
         }
         void setPassword(string password){
-            _password = password;
+            _password = clsString::encryptText(password,5);
         }
         string getPassword(){
             return  _password;
@@ -149,13 +149,15 @@ class clsUser : public clsPerson{
                 file.close();
             }
         }
+
+    
         
         void _Add(){
             vector<clsUser> vUsers =  _LoadUsersFromFile();
             vUsers.push_back(*this);
             _SaveDataToFile(vUsers);
         }
-
+        
         void _Update(){
             vector<clsUser> vUsers =  _LoadUsersFromFile();
             for(clsUser &user :vUsers){

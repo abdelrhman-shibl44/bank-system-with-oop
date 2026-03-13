@@ -63,9 +63,6 @@ class clsUsersScreen : protected clsScreen {
             {
                 //do nothing
             }
-            default:
-                cout << "Invalid Screen" << endl;
-                break;
         }
     };
         
