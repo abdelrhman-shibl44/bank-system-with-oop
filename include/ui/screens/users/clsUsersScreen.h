@@ -3,13 +3,13 @@ using namespace std;
 #include <iostream>
 #include "utilities/clsUtil.h"
 #include "inputValidate/clsInputValidate.h"
-#include "../clsScreen.h"
-#include "./clsTransactionsScreen.h"
-#include "./users/clsShowUsersListScreen.h"
-#include "./users/clsAddUserScreen.h"
-#include "./users/clsUpdateUserScreen.h"
-#include "./users/clsDeleteUserScreen.h"
-#include "./users/clsFindUserScreen.h"
+#include "../../clsScreen.h"
+#include "../transactions/clsTransactionsScreen.h"
+#include "./clsShowUsersListScreen.h"
+#include "./clsAddUserScreen.h"
+#include "./clsUpdateUserScreen.h"
+#include "./clsDeleteUserScreen.h"
+#include "./clsFindUserScreen.h"
 
 class clsUsersScreen : protected clsScreen {
     enum enTransactions {DEPOSIT = 1, WITHDRAW, TOTALBALANCE, MAINMENU};
