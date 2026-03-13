@@ -9,8 +9,9 @@ using namespace std;
 #include "./transactions/clsWithdrawScreen.h"
 #include "./transactions/clsTotalBalanceScreen.h"
 #include "./transactions/clsTransferScreen.h"
+#include "./transactions/clsTransferLogScreen.h"
 class clsTransactionsScreen : protected clsScreen {
-    enum enTransactions {DEPOSIT = 1, WITHDRAW, TOTALBALANCE, TRANSFER, MAINMENU};
+    enum enTransactions {DEPOSIT = 1, WITHDRAW, TOTALBALANCE, TRANSFER, TRANSFERLOG, MAINMENU};
 
     static void _ShowDepositScreen(){
         clsDepositScreen::Deposit();
@@ -23,6 +24,9 @@ class clsTransactionsScreen : protected clsScreen {
     }
     static void _ShowTransferScreen(){
         clsTransferScreen::TransferScreen();
+    }
+    static void _ShowTransferLogScreen(){
+        clsTransferLogScreen::ShowTransferLog();
     }
     
     static void _BackToTransactionMenu(){
@@ -52,6 +56,12 @@ class clsTransactionsScreen : protected clsScreen {
             system("cls");
             _ShowTransferScreen();
             _BackToTransactionMenu();
+            break;
+            case enTransactions::TRANSFERLOG :
+            system("cls");
+            _ShowTransferLogScreen();
+            _BackToTransactionMenu();
+            break;
             case enTransactions::MAINMENU :
                 //will direct to main menu screen;
             break;
@@ -73,9 +83,10 @@ class clsTransactionsScreen : protected clsScreen {
             cout << clsUtil::Tabs(5) << "\t[2] Withdraw.\n";
             cout << clsUtil::Tabs(5) << "\t[3] Total Balances.\n";
             cout << clsUtil::Tabs(5) << "\t[4] Transfer.\n";
-            cout << clsUtil::Tabs(5) << "\t[5] Main Menu.\n";
+            cout << clsUtil::Tabs(5) << "\t[5] Transfer Log.\n";
+            cout << clsUtil::Tabs(5) << "\t[6] Main Menu.\n";
             cout << clsUtil::Tabs(5) <<"==================================================\n";
-            short chosenOption = clsInputValidate::readDblNumberBetween(1,5, "Choose what do you want to do? [1 to 5]?");
+            short chosenOption = clsInputValidate::readDblNumberBetween(1,6, "Choose what do you want to do? [1 to 6]?");
             _chooseTransaction(chosenOption);
     }
 };
